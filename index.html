@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8fa">
+<title>Happy New Year, Baby ♡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#fff8fa;color:#755665;font-family:Arial, sans-serif;overflow:hidden}
+.card{width:min(100%,430px);text-align:center;padding:42px 24px 38px;background:#fff;border:1px solid #f5e5eb;border-radius:25px;box-shadow:0 12px 40px #a96f8612}
+.tiny{font-size:22px;color:#d98da7;letter-spacing:8px}
+h1{font-family:Georgia,serif;font-size:clamp(36px,10vw,48px);font-weight:400;color:#c77994;line-height:1.12;margin:20px 0}
+p{font-size:16px;line-height:1.65;margin:0 auto;max-width:330px;color:#806b76}
+.question{font-family:Georgia,serif;font-size:21px;line-height:1.45;margin:22px auto 0;color:#79596a}
+.buttons{display:flex;justify-content:center;gap:13px;margin-top:27px;min-height:48px}
+button{font-size:15px;font-weight:600;border:0;border-radius:25px;padding:13px 24px;font-family:inherit;cursor:pointer}
+#yes{background:#d98da7;color:white;box-shadow:0 5px 14px #d98da744}
+#no{background:#f7edf1;color:#947b87;border:1px solid #f0e1e7}
+#note{min-height:42px;margin-top:22px;font-size:15px;color:#bd8197}
+.signature{margin-top:18px;font-family:Georgia,serif;font-style:italic;color:#c18b9e}
+.hidden{display:none}
+.heart{position:fixed;pointer-events:none;animation:up 2.3s ease-out forwards;font-size:20px}
+@keyframes up{to{transform:translateY(-150px) rotate(20deg);opacity:0}}
+</style>
+</head>
+<body>
+<section class="card" id="questionCard">
+<div class="tiny">♡ ✧ ♡</div>
+<h1>Happy New Year,<br>Baby!</h1>
+<p>A new year is here, and I have just one little question for you…</p>
+<div class="question">Do you want to share all our moments with me this year too? ♡</div>
+<div class="buttons">
+<button id="yes">Yes 💗</button>
+<button id="no">No</button>
+</div>
+<div id="note">Choose wisely, baby. 🥺</div>
+<div class="signature">— Your Baby</div>
+</section>
+<section class="card hidden" id="yesCard">
+<div class="tiny">♡ ✧ ♡</div>
+<h1>Yayyy! 💗</h1>
+<p>Then let's make more little memories together this year. I want you beside me for all of it. 🥺</p>
+<div class="signature">I love you, baby.</div>
+</section>
+<script>
+const no=document.getElementById('no'), note=document.getElementById('note');let tries=0;
+const messages=["Are you sure, baby? 🥺","Think againnn 🙈","Please baby… 🥹","Please baby, be with me this year too. Why don't you want to? 🥺💗"];
+function runAway(){
+ tries++;
+ note.textContent=messages[Math.min(tries-1,messages.length-1)];
+ no.style.position='fixed';
+ const x=12+Math.random()*(window.innerWidth-no.offsetWidth-24);
+ const y=12+Math.random()*(window.innerHeight-no.offsetHeight-24);
+ no.style.left=Math.max(12,x)+'px';no.style.top=Math.max(12,y)+'px';
+}
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')runAway()});
+no.addEventListener('click',runAway);
+no.addEventListener('touchstart',e=>{e.preventDefault();runAway()},{passive:false});
+document.getElementById('yes').addEventListener('click',()=>{
+ document.getElementById('questionCard').classList.add('hidden');
+ document.getElementById('yesCard').classList.remove('hidden');
+ for(let i=0;i<18;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♡','💗','✧'][i%3];h.style.left=Math.random()*100+'vw';h.style.top=(55+Math.random()*35)+'vh';h.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2600);}
+});
+</script>
+</body></html>
